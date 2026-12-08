@@ -1,3 +1,4 @@
+import html
 import streamlit as st
 from datetime import timedelta,date
 import calendar
@@ -44,10 +45,62 @@ def render_quiz(user_id=None):
     if demo:
         st.info('체험 모드: 실제 기록과 분리됩니다.')
         if st.button('체험 초기화'): st.session_state.ox_demo_rows=[]; st.session_state.ox_demo_day=today(); st.session_state.ox_demo_review=set(); st.rerun()
-    cols=st.columns(3)
-    cols[0].metric('보유 포인트',f'{balance(rows) if demo else wallet_balance(str(user_id))} P')
-    cols[1].metric('연속 정답',f'{streak(rows,day if current else day-timedelta(days=1))}일')
-    cols[2].metric('정답률',f'{sum(r["correct"] for r in rows)/len(rows)*100:.0f}%' if rows else '0%')
+    stats = (
+        ('보유 포인트', f'{balance(rows) if demo else wallet_balance(str(user_id))} P'),
+        ('연속 정답', f'{streak(rows,day if current else day-timedelta(days=1))}일'),
+        ('정답률', f'{sum(r["correct"] for r in rows)/len(rows)*100:.0f}%' if rows else '0%'),
+    )
+    stats_html = ''.join(
+        f'<div class="quiz-stat"><span class="quiz-stat-label">{html.escape(label)}</span>'
+        f'<strong class="quiz-stat-value">{html.escape(value)}</strong></div>'
+        for label, value in stats
+    )
+    st.markdown(f"""
+    <style>
+    .quiz-stats {{
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.75rem;
+      width: 100%;
+      box-sizing: border-box;
+    }}
+    .quiz-stat {{
+      min-width: 0;
+      padding: 0.25rem;
+      text-align: center;
+      box-sizing: border-box;
+    }}
+    .quiz-stat-label, .quiz-stat-value {{
+      display: block;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }}
+    .quiz-stat-label {{
+      font-size: 0.875rem;
+      line-height: 1.2;
+    }}
+    .quiz-stat-value {{
+      font-size: 1.25rem;
+      line-height: 1.3;
+    }}
+    @media (max-width: 640px) {{
+      .quiz-stats {{
+        gap: 0.125rem;
+      }}
+      .quiz-stat {{
+        padding: 0.125rem 0;
+      }}
+      .quiz-stat-label {{
+        font-size: clamp(0.65rem, 2.7vw, 0.75rem);
+      }}
+      .quiz-stat-value {{
+        font-size: clamp(0.9rem, 3.8vw, 1.05rem);
+      }}
+    }}
+    </style>
+    <div class="quiz-stats" role="group" aria-label="퀴즈 통계">{stats_html}</div>
+    """, unsafe_allow_html=True)
     st.caption('정답 +2P · 오답 -1P (최소 0P) · 3일 연속 +1P · 7일 연속 +3P')
     tab=st.radio('퀴즈 메뉴',['오늘의 퀴즈','지난 퀴즈 내역','학습 리포트','참여 달력','랭킹'],horizontal=True,label_visibility='collapsed',key='ox_tab')
     if tab=='지난 퀴즈 내역':
