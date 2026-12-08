@@ -1,0 +1,83 @@
+{
+  "gu": "관악구",
+  "dong": "난향동",
+  "home": "아파트",
+  "apt_id": "APT-012",
+  "custom": {
+    "recycle": {
+      "split": false,
+      "all": {
+        "days": [],
+        "always": false,
+        "start": "00:00",
+        "end": "00:00",
+        "next_day": false
+      },
+      "items": {
+        "종이": {
+          "days": [],
+          "always": false,
+          "start": "00:00",
+          "end": "00:00",
+          "next_day": false
+        },
+        "스티로폼": {
+          "days": [],
+          "always": false,
+          "start": "00:00",
+          "end": "00:00",
+          "next_day": false
+        },
+        "플라스틱": {
+          "days": [],
+          "always": false,
+          "start": "00:00",
+          "end": "00:00",
+          "next_day": false
+        },
+        "캔": {
+          "days": [],
+          "always": false,
+          "start": "00:00",
+          "end": "00:00",
+          "next_day": false
+        },
+        "유리병": {
+          "days": [],
+          "always": false,
+          "start": "00:00",
+          "end": "00:00",
+          "next_day": false
+        },
+        "비닐": {
+          "days": [],
+          "always": false,
+          "start": "00:00",
+          "end": "00:00",
+          "next_day": false
+        },
+        "투명 페트병": {
+          "days": [],
+          "always": false,
+          "start": "00:00",
+          "end": "00:00",
+          "next_day": false
+        }
+      }
+    },
+    "general": {
+      "days": [],
+      "always": false,
+      "start": "00:00",
+      "end": "00:00",
+      "next_day": false
+    },
+    "food": {
+      "days": [],
+      "always": false,
+      "start": "00:00",
+      "end": "00:00",
+      "next_day": false
+    }
+  }
+}

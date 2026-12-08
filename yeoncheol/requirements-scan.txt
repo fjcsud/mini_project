@@ -1,0 +1,5 @@
+# 테스트 스캔을 포함한 통합 앱 실행 의존성입니다.
+# Python 3.11 이상 (Streamlit 1.68.0 요구사항)
+streamlit==1.68.0
+Pillow>=10.1
+streamlit-webrtc>=0.63.0

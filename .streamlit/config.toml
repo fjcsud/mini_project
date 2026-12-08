@@ -1,0 +1,41 @@
+# 인혜 공통 UI 테마
+[client]
+toolbarMode = "minimal"
+
+[theme]
+base = "light"
+font = "IBM Plex Sans KR:https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap, sans-serif"
+headingFontWeights = 700
+baseFontSize = 16
+baseRadius = "12px"
+buttonRadius = "12px"
+showWidgetBorder = true
+
+primaryColor = "#3f7a5e"
+backgroundColor = "#f7f8f5"
+secondaryBackgroundColor = "#eef1ec"
+textColor = "#1f2a24"
+borderColor = "#dfe4dc"
+linkColor = "#3f7a5e"
+
+greenColor = "#2f7a52"
+greenBackgroundColor = "#e3f4ea"
+greenTextColor = "#2f7a52"
+orangeColor = "#8a5a12"
+orangeBackgroundColor = "#fbf0dc"
+orangeTextColor = "#8a5a12"
+redColor = "#a8453b"
+redBackgroundColor = "#fbe7e4"
+redTextColor = "#a8453b"
+violetColor = "#4f5d8f"
+violetBackgroundColor = "#eaedf8"
+violetTextColor = "#4f5d8f"
+blueColor = "#3d6db5"
+blueBackgroundColor = "#dbe8fa"
+blueTextColor = "#3d6db5"
+yellowColor = "#8a6d12"
+yellowBackgroundColor = "#fbf0c4"
+yellowTextColor = "#6f5710"
+grayColor = "#5f6b64"
+grayBackgroundColor = "#eef1ec"
+grayTextColor = "#3f4a44"
