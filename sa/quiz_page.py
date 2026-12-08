@@ -4,6 +4,28 @@ import calendar
 from quiz_logic import retry, reviewed, ranking, longest, BY_ID
 from quiz_logic import DATA,today,question,records,balance,streak,make_record,submit,can_recover,wallet_balance
 
+
+def _render_today_question(user_id, demo, rows, day, current):
+    q=next((x for x in DATA if current and x['id']==current['quiz_id']),question(day))
+    st.progress(1.0 if current else 0.0,text='오늘의 퀴즈 완료' if current else '오늘의 퀴즈 0/1')
+    with st.container(border=True):
+        st.caption(f'{day.isoformat()} · {q["category"]} · {q["id"]}/{len(DATA)}')
+        st.subheader(q['question'])
+        a,b=st.columns(2)
+        for col,ans in [(a,'O'),(b,'X')]:
+            if col.button(f'{ans} · '+('맞아요' if ans=='O' else '아니에요'),key='ox_answer_'+ans,disabled=current is not None,use_container_width=True,type='primary' if ans=='O' else 'secondary'):
+                if demo: rows.append(make_record(rows,day,ans))
+                else: submit(str(user_id),day,ans)
+                st.rerun()
+        if current:
+            if current['correct']: st.success('정답이에요!')
+            else: st.error(f'아쉬워요! 정답은 {q["answer"]}예요.')
+            st.markdown('**정답 해설**'); st.write(q['explanation'])
+            st.info(f'포인트 {current["delta"]:+d}P'+(f' · 연속 정답 보너스 +{current["bonus"]}P' if current['bonus'] else '')+(' · 보유 포인트가 없어 차감되지 않았어요.' if not current['correct'] and current['delta']==0 else ''))
+            if demo and st.button('다음 날 체험 →'): st.session_state.ox_demo_day=day+timedelta(days=1); st.rerun()
+            if not demo: st.caption('내일 자정(한국 시간) 이후 새 문제를 풀 수 있어요.')
+
+
 def render_quiz(user_id=None):
     st.title('♻️ 오늘의 OX 퀴즈')
     st.caption('하루 한 문제, 지구를 위한 작은 실천')
@@ -11,37 +33,21 @@ def render_quiz(user_id=None):
         user_id=st.text_input('팀원 테스트 ID',key='ox_user').strip()
         st.caption('시연용 ID입니다. 실제 로그인 인증 기능은 아닙니다.')
         if not user_id: st.info('기록을 저장할 ID를 입력하세요.'); return
+    demo=st.session_state.get('ox_demo',False)
+    if demo:
+        if 'ox_demo_rows' not in st.session_state: st.session_state.ox_demo_rows=[]; st.session_state.ox_demo_day=today()
+        rows=st.session_state.ox_demo_rows; day=st.session_state.ox_demo_day
+    else: rows=records(str(user_id)); day=today()
+    current=next((r for r in rows if r['day']==day.isoformat()),None)
+    _render_today_question(str(user_id),demo,rows,day,current)
     demo=st.toggle('포인트 기능 체험하기',key='ox_demo')
     if demo:
         st.info('체험 모드: 실제 기록과 분리됩니다.')
-        if 'ox_demo_rows' not in st.session_state: st.session_state.ox_demo_rows=[]; st.session_state.ox_demo_day=today()
-        rows=st.session_state.ox_demo_rows; day=st.session_state.ox_demo_day
         if st.button('체험 초기화'): st.session_state.ox_demo_rows=[]; st.session_state.ox_demo_day=today(); st.session_state.ox_demo_review=set(); st.rerun()
-    else: rows=records(str(user_id)); day=today()
-    current=next((r for r in rows if r['day']==day.isoformat()),None)
     cols=st.columns(3); cols[0].metric('보유 포인트',f'{balance(rows) if demo else wallet_balance(str(user_id))} P'); cols[1].metric('연속 정답',f'{streak(rows,day if current else day-timedelta(days=1))}일'); cols[2].metric('정답률',f'{sum(r["correct"] for r in rows)/len(rows)*100:.0f}%' if rows else '0%')
     st.caption('정답 +2P · 오답 -1P (최소 0P) · 3일 연속 +1P · 7일 연속 +3P')
     tab=st.radio('퀴즈 메뉴',['오늘의 퀴즈','지난 퀴즈 내역','학습 리포트','참여 달력','랭킹'],horizontal=True,label_visibility='collapsed',key='ox_tab')
-    if tab=='오늘의 퀴즈':
-        q=next((x for x in DATA if current and x['id']==current['quiz_id']),question(day))
-        st.progress(1.0 if current else 0.0,text='오늘의 퀴즈 완료' if current else '오늘의 퀴즈 0/1')
-        with st.container(border=True):
-            st.caption(f'{day.isoformat()} · {q["category"]} · {q["id"]}/{len(DATA)}')
-            st.subheader(q['question'])
-            a,b=st.columns(2)
-            for col,ans in [(a,'O'),(b,'X')]:
-                if col.button(f'{ans} · '+('맞아요' if ans=='O' else '아니에요'),key='ox_answer_'+ans,disabled=current is not None,use_container_width=True,type='primary' if ans=='O' else 'secondary'):
-                    if demo: rows.append(make_record(rows,day,ans))
-                    else: submit(str(user_id),day,ans)
-                    st.rerun()
-            if current:
-                if current['correct']: st.success('정답이에요!')
-                else: st.error(f'아쉬워요! 정답은 {q["answer"]}예요.')
-                st.markdown('**정답 해설**'); st.write(q['explanation'])
-                st.info(f'포인트 {current["delta"]:+d}P'+(f' · 연속 정답 보너스 +{current["bonus"]}P' if current['bonus'] else '')+(' · 보유 포인트가 없어 차감되지 않았어요.' if not current['correct'] and current['delta']==0 else ''))
-                if demo and st.button('다음 날 체험 →'): st.session_state.ox_demo_day=day+timedelta(days=1); st.rerun()
-                if not demo: st.caption('내일 자정(한국 시간) 이후 새 문제를 풀 수 있어요.')
-    elif tab=='지난 퀴즈 내역':
+    if tab=='지난 퀴즈 내역':
         completed=st.session_state.setdefault('ox_demo_review',set()) if demo else reviewed(str(user_id))
         st.subheader('나의 퀴즈 기록'); st.caption(f'총 참여 {len(rows)}회')
         f=st.radio('기록 필터',['전체','정답','오답'],horizontal=True,key='ox_filter')
@@ -62,7 +68,7 @@ def render_quiz(user_id=None):
                         for col,ans in zip(st.columns(2),('O','X')):
                             if col.button(ans,key='retry_'+r['day']+ans):
                                 if ans!=q['answer']: st.warning('다시 해설을 확인해 보세요.')
-                                else:
+                                elif tab=='랭킹':
                                     if demo:
                                         if can_recover(rows,r): r['recovered']=1
                                         completed.add(r['day'])
