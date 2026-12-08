@@ -24,7 +24,7 @@ def render_live() -> None:
         import av
         from streamlit_webrtc import VideoProcessorBase, WebRtcMode, webrtc_streamer
     except ModuleNotFoundError as exc:
-        st.error(f"실시간 영상 패키지를 찾을 수 없습니다: {exc}. requirements-scan.txt를 설치해 주세요.")
+        st.error(f"실시간 영상 패키지를 찾을 수 없습니다: {exc}. 루트의 requirements.txt를 설치해 주세요.")
         return
 
     weights = sorted(MODEL_DIR.glob("*.pt"))
@@ -39,7 +39,7 @@ def render_live() -> None:
         try:
             model = _load_model(str(selected_weight))
         except ModuleNotFoundError as exc:
-            st.error(f"YOLO 추론 패키지가 없습니다: {exc}. requirements-model.txt를 설치해 주세요.")
+            st.error(f"YOLO 추론 패키지가 없습니다: {exc}. 루트의 requirements.txt를 설치해 주세요.")
             return
         st.caption(f"실시간 탐지 모델: {selected_weight.name}")
     else:

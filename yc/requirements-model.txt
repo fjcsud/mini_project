@@ -1,3 +1,0 @@
-# Ultralytics YOLO 추론용. 설치 시 PyTorch가 함께 설치되어 용량이 큽니다.
-numpy>=1.26
-ultralytics>=8.3

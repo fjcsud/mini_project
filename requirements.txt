@@ -1,0 +1,6 @@
+# CleanB 통합 앱 의존성 (UI, 사진 테스트, LIVE 카메라, YOLO 추론)
+streamlit==1.68.0
+Pillow>=10.1
+streamlit-webrtc>=0.63.0
+numpy>=1.26
+ultralytics>=8.3

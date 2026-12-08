@@ -1,5 +1,6 @@
 """CleanB 통합 앱 실행 진입점.
 
+설치: 프로젝트 루트에서 python -m pip install -r requirements.txt
 실행: 프로젝트 루트에서 python -m streamlit run scan_app.py
 """
 import sys
@@ -8,12 +9,12 @@ from pathlib import Path
 import streamlit as st
 
 ROOT = Path(__file__).resolve().parent
-UI_ROOT = ROOT / "ih"
+IH_ROOT = ROOT / "ih"
 QUIZ_ROOT = ROOT / "sa"
 SCAN_ROOT = ROOT / "yc"
 
 # 팀별 구현 파일을 복사하지 않고 각 폴더에서 직접 불러옵니다.
-for project_root in (ROOT, SCAN_ROOT, QUIZ_ROOT, UI_ROOT):
+for project_root in (SCAN_ROOT, QUIZ_ROOT, IH_ROOT, ROOT):
     if str(project_root) not in sys.path:
         sys.path.insert(0, str(project_root))
 
