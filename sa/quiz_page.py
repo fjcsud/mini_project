@@ -49,17 +49,26 @@ def render_quiz(user_id=None):
     @media (max-width: 640px) {
       div.st-key-quiz_stats [data-testid="stHorizontalBlock"] {
         flex-wrap: nowrap !important;
-        gap: 0.5rem !important;
+        gap: 0.125rem !important;
       }
       div.st-key-quiz_stats [data-testid="column"] {
+        flex: 1 1 0% !important;
         min-width: 0 !important;
+        padding: 0 !important;
+      }
+      div.st-key-quiz_stats [data-testid="stMetric"] {
+        min-width: 0 !important;
+        padding: 0 !important;
       }
       div.st-key-quiz_stats [data-testid="stMetricLabel"] {
-        font-size: 0.72rem !important;
+        font-size: 0.65rem !important;
+        line-height: 1.1 !important;
+        white-space: nowrap !important;
       }
       div.st-key-quiz_stats [data-testid="stMetricValue"] {
-        font-size: 1.1rem !important;
+        font-size: 0.95rem !important;
         line-height: 1.2 !important;
+        white-space: nowrap !important;
       }
     }
     </style>
