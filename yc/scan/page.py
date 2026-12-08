@@ -39,6 +39,7 @@ SAMPLES = {
 
 
 def render_scan() -> None:
+    ui.title("무엇을 버릴까요?", "사진 촬영 또는 LIVE 중 원하는 스캔 방식을 선택해요.")
     mode = st.segmented_control(
         "스캔 방식",
         ["사진", "LIVE"],
@@ -56,7 +57,6 @@ def render_scan() -> None:
 
 
 def _render_photo_scan() -> None:
-    ui.title("무엇을 버릴까요?", "사진으로 분리배출 방법을 확인해요.")
     st.info("테스트 모드: 선택한 예시 결과를 보여줍니다. 사진을 실제로 분석하지는 않습니다.")
 
     photo = st.camera_input("테스트 사진 촬영 (선택)", key="scan_demo_camera")
