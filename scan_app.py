@@ -50,7 +50,8 @@ if tab == "스캔":
 elif tab == "도감":
     render_dex()
 elif tab == "퀴즈":
-    render_quiz(user_id=st.session_state.get("user") or None)
+    user_id = st.session_state.get("user") or None
+    render_quiz(user_id=user_id, guest=user_id is None)
 else:
     ui.title("검색", "검색 기능은 아직 연결되지 않았어요.")
     ui.hint("이름 검색은 준비 중이에요", "현재는 스캔 탭에서 기능 연결 상태를 확인할 수 있어요.",
