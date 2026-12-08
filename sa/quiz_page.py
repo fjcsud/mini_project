@@ -44,40 +44,10 @@ def render_quiz(user_id=None):
     if demo:
         st.info('체험 모드: 실제 기록과 분리됩니다.')
         if st.button('체험 초기화'): st.session_state.ox_demo_rows=[]; st.session_state.ox_demo_day=today(); st.session_state.ox_demo_review=set(); st.rerun()
-    st.markdown("""
-    <style>
-    @media (max-width: 640px) {
-      div.st-key-quiz_stats [data-testid="stHorizontalBlock"] {
-        flex-wrap: nowrap !important;
-        gap: 0.125rem !important;
-      }
-      div.st-key-quiz_stats [data-testid="column"] {
-        flex: 1 1 0% !important;
-        min-width: 0 !important;
-        padding: 0 !important;
-      }
-      div.st-key-quiz_stats [data-testid="stMetric"] {
-        min-width: 0 !important;
-        padding: 0 !important;
-      }
-      div.st-key-quiz_stats [data-testid="stMetricLabel"] {
-        font-size: 0.65rem !important;
-        line-height: 1.1 !important;
-        white-space: nowrap !important;
-      }
-      div.st-key-quiz_stats [data-testid="stMetricValue"] {
-        font-size: 0.95rem !important;
-        line-height: 1.2 !important;
-        white-space: nowrap !important;
-      }
-    }
-    </style>
-    """, unsafe_allow_html=True)
-    with st.container(key="quiz_stats"):
-        cols=st.columns(3,gap='small')
-        cols[0].metric('보유 포인트',f'{balance(rows) if demo else wallet_balance(str(user_id))} P')
-        cols[1].metric('연속 정답',f'{streak(rows,day if current else day-timedelta(days=1))}일')
-        cols[2].metric('정답률',f'{sum(r["correct"] for r in rows)/len(rows)*100:.0f}%' if rows else '0%')
+    cols=st.columns(3)
+    cols[0].metric('보유 포인트',f'{balance(rows) if demo else wallet_balance(str(user_id))} P')
+    cols[1].metric('연속 정답',f'{streak(rows,day if current else day-timedelta(days=1))}일')
+    cols[2].metric('정답률',f'{sum(r["correct"] for r in rows)/len(rows)*100:.0f}%' if rows else '0%')
     st.caption('정답 +2P · 오답 -1P (최소 0P) · 3일 연속 +1P · 7일 연속 +3P')
     tab=st.radio('퀴즈 메뉴',['오늘의 퀴즈','지난 퀴즈 내역','학습 리포트','참여 달력','랭킹'],horizontal=True,label_visibility='collapsed',key='ox_tab')
     if tab=='지난 퀴즈 내역':
