@@ -43,7 +43,7 @@ def render_live() -> None:
             return
         st.caption(f"실시간 탐지 모델: {selected_weight.name}")
     else:
-        st.warning("가중치 파일이 없어 현재는 카메라 미리보기만 가능합니다. .pt 파일을 yeoncheol/models/에 넣으면 탐지가 활성화됩니다.")
+        st.warning("가중치 파일이 없어 현재는 카메라 미리보기만 가능합니다. .pt 파일을 yc/models/에 넣으면 탐지가 활성화됩니다.")
 
     class LiveVideoProcessor(VideoProcessorBase):
         def recv(self, frame):

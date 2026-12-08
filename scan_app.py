@@ -8,12 +8,12 @@ from pathlib import Path
 import streamlit as st
 
 ROOT = Path(__file__).resolve().parent
-INHAE_ROOT = ROOT / "inhae"
-SEUNGA_ROOT = ROOT / "seunga"
-YEONCHEOL_ROOT = ROOT / "yeoncheol"
+UI_ROOT = ROOT / "ih"
+QUIZ_ROOT = ROOT / "sa"
+SCAN_ROOT = ROOT / "yc"
 
 # 팀별 구현 파일을 복사하지 않고 각 폴더에서 직접 불러옵니다.
-for project_root in (ROOT, YEONCHEOL_ROOT, SEUNGA_ROOT, INHAE_ROOT):
+for project_root in (ROOT, SCAN_ROOT, QUIZ_ROOT, UI_ROOT):
     if str(project_root) not in sys.path:
         sys.path.insert(0, str(project_root))
 
