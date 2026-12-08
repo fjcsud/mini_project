@@ -44,7 +44,31 @@ def render_quiz(user_id=None):
     if demo:
         st.info('체험 모드: 실제 기록과 분리됩니다.')
         if st.button('체험 초기화'): st.session_state.ox_demo_rows=[]; st.session_state.ox_demo_day=today(); st.session_state.ox_demo_review=set(); st.rerun()
-    cols=st.columns(3); cols[0].metric('보유 포인트',f'{balance(rows) if demo else wallet_balance(str(user_id))} P'); cols[1].metric('연속 정답',f'{streak(rows,day if current else day-timedelta(days=1))}일'); cols[2].metric('정답률',f'{sum(r["correct"] for r in rows)/len(rows)*100:.0f}%' if rows else '0%')
+    st.markdown("""
+    <style>
+    @media (max-width: 640px) {
+      div.st-key-quiz_stats [data-testid="stHorizontalBlock"] {
+        flex-wrap: nowrap !important;
+        gap: 0.5rem !important;
+      }
+      div.st-key-quiz_stats [data-testid="column"] {
+        min-width: 0 !important;
+      }
+      div.st-key-quiz_stats [data-testid="stMetricLabel"] {
+        font-size: 0.72rem !important;
+      }
+      div.st-key-quiz_stats [data-testid="stMetricValue"] {
+        font-size: 1.1rem !important;
+        line-height: 1.2 !important;
+      }
+    }
+    </style>
+    """, unsafe_allow_html=True)
+    with st.container(key="quiz_stats"):
+        cols=st.columns(3,gap='small')
+        cols[0].metric('보유 포인트',f'{balance(rows) if demo else wallet_balance(str(user_id))} P')
+        cols[1].metric('연속 정답',f'{streak(rows,day if current else day-timedelta(days=1))}일')
+        cols[2].metric('정답률',f'{sum(r["correct"] for r in rows)/len(rows)*100:.0f}%' if rows else '0%')
     st.caption('정답 +2P · 오답 -1P (최소 0P) · 3일 연속 +1P · 7일 연속 +3P')
     tab=st.radio('퀴즈 메뉴',['오늘의 퀴즈','지난 퀴즈 내역','학습 리포트','참여 달력','랭킹'],horizontal=True,label_visibility='collapsed',key='ox_tab')
     if tab=='지난 퀴즈 내역':
@@ -68,7 +92,7 @@ def render_quiz(user_id=None):
                         for col,ans in zip(st.columns(2),('O','X')):
                             if col.button(ans,key='retry_'+r['day']+ans):
                                 if ans!=q['answer']: st.warning('다시 해설을 확인해 보세요.')
-                                elif tab=='랭킹':
+                                else:
                                     if demo:
                                         if can_recover(rows,r): r['recovered']=1
                                         completed.add(r['day'])
@@ -97,7 +121,7 @@ def render_quiz(user_id=None):
             record=lookup.get(date(selected.year,selected.month,n).isoformat())
             return f'{n} '+('⚪' if record is None else '🟢' if record['correct'] else '🔴')
         st.table([dict(zip(['월','화','수','목','금','토','일'],map(cell,week))) for week in calendar.monthcalendar(selected.year,selected.month)])
-    else:
+    elif tab=='랭킹':
         st.subheader('퀴즈 포인트 랭킹')
         if demo: st.info('체험 기록은 랭킹에 포함되지 않습니다.')
         else:
