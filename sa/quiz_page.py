@@ -166,7 +166,12 @@ def render_quiz(user_id=None, guest=False):
             if guest: st.info('둘러보기 기록은 저장되지 않아 랭킹에 반영되지 않습니다.')
             st.caption('동일 서버의 퀴즈 순증감 포인트 기준 (AI·상품 교환 제외)')
             import hashlib
-            st.table([{'순위':i+1,'사용자':'나' if not guest and r['user']==str(user_id) else '참가자 '+hashlib.sha256(r['user'].encode()).hexdigest()[:6],'포인트':r['points'],'정답 수':r['correct']} for i,r in enumerate(ranking())])
+            st.table([{'순위':i+1,
+                       '사용자':'나' if not guest and r['user']==str(user_id) else 
+                       '참가자 '+hashlib.sha256(r['user'].encode()).hexdigest()[:6],
+                       '포인트':r['points'],
+                       '정답 수':r['correct']} 
+                       for i,r in enumerate(ranking())])
     if not demo: return
     with st.expander('전체 문제 미리보기 (포인트 미지급)'):
         i=st.selectbox('문제 선택',range(len(DATA)),format_func=lambda i:f'{DATA[i]["id"]}. {DATA[i]["category"]} · {DATA[i]["question"]}',key='ox_preview')
